@@ -20,7 +20,7 @@ CORRECT DATASETS:
 
 
 Outputs:
-  results_IPe.csv          — median(1 row per participant × hand) — R ke liye
+  results_IPe.csv          — mean(1 row per participant × hand) — R ke liye
   results_per_trial.csv    — per-trial (3 rows per participant × hand) — validation ke liye
 """
  
@@ -257,12 +257,8 @@ def main():
     metric_cols = ['IPe','IDe','We','Re','Le','bias','error_rate',
                    'nlaps','MT','time_per_lap','speed_laps_per_s']
     df_agg = (df.groupby(['participant','group','hand'])[metric_cols]
-                .median()
-                .reset_index())
-    
-    #Since extreme latency values can distort statistical analyses, outlier treatment was applied to minimize their influence, following the rationale described by Ratcliff (1993). 
-    # Outlier treatment of S110 (stroke, paretic, trial 2) giving us the 196s time_per_lap value, which is an extreme outlier compared to the other values in the dataset. This outlier can significantly skew the results of our analysis.
-    # To avoid removing or excluding any data point, we use the median approach for our final csv values to handle this outlier. 
+                .mean()
+                .reset_index()) 
  
     # ── Print summary ──
     print(f"\n{'='*55}")
